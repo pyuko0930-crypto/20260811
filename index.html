@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中醫針灸注意事項 - 衛教測驗</title>
+    <style>
+        :root {
+            --primary-color: #8B5A2B;
+            --secondary-color: #D2B48C;
+            --bg-gradient: linear-gradient(135deg, #F5F0E1, #E6D3A8, #C29B62);
+            --text-main: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --success: #4CAF50;
+            --danger: #E53935;
+        }
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang TC', sans-serif; background: var(--bg-gradient); background-attachment: fixed; color: var(--text-main); line-height: 1.6; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background-color: rgba(255, 255, 255, 0.95); max-width: 700px; width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); padding: 40px; box-sizing: border-box; transition: all 0.3s ease; }
+        h1 { text-align: center; color: var(--primary-color); margin-bottom: 10px; font-size: 28px; }
+        .subtitle { text-align: center; color: var(--text-light); margin-bottom: 30px; font-size: 15px; }
+        .question-block { background: var(--white); border-left: 5px solid var(--secondary-color); padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .question-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; }
+        .options { display: flex; gap: 20px; }
+        .options label { flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px; border: 2px solid #E0E0E0; border-radius: 10px; cursor: pointer; transition: all 0.2s; font-weight: bold; color: var(--text-light); }
+        .options input[type="radio"] { display: none; }
+        .options input[type="radio"]:checked + span { color: var(--primary-color); }
+        .survey-options { display: flex; flex-wrap: wrap; gap: 10px; }
+        .survey-options label { flex: 1; min-width: 100px; padding: 10px; border: 2px solid #E0E0E0; border-radius: 10px; cursor: pointer; text-align: center; font-weight: bold; color: var(--text-light); }
+        .survey-options input[type="radio"] { display: none; }
+        .options label:hover, .survey-options label:hover { border-color: var(--secondary-color); background-color: #FAFAFA; }
+        input[type="radio"]:checked + label { border-color: var(--primary-color); background-color: #FFF8F0; color: var(--primary-color); }
+        .btn-submit { display: block; width: 100%; padding: 15px; background-color: var(--primary-color); color: var(--white); border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background-color 0.3s, transform 0.1s; margin-top: 30px; }
+        .btn-submit:hover { background-color: #704722; }
+        .btn-submit:active { transform: scale(0.98); }
+        .btn-submit:disabled { background-color: #cccccc; cursor: not-allowed; }
+        .hidden { display: none !important; }
+        #result-section { text-align: center; }
+        .meta-info { display: flex; justify-content: space-between; color: var(--text-light); font-size: 14px; margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 10px; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: var(--bg-gradient); color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: bold; margin: 0 auto 20px auto; box-shadow: 0 4px 15px rgba(139, 90, 43, 0.3); }
+        .encouragement { font-size: 20px; font-weight: bold; color: var(--primary-color); margin-bottom: 30px; }
+        .stats { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; font-size: 18px; }
+        .stats .correct { color: var(--success); font-weight: bold; }
+        .stats .incorrect { color: var(--danger); font-weight: bold; }
+        .feedback-list { text-align: left; background: #FFF3F3; padding: 20px; border-radius: 10px; border-left: 5px solid var(--danger); }
+        .feedback-item { margin-bottom: 15px; }
+        .btn-restart { background-color: var(--secondary-color); margin-top: 20px; }
+        .btn-restart:hover { background-color: #B8966E; }
+        @media (max-width: 600px) { .meta-info { flex-direction: column; align-items: center; gap: 5px; } .options { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <div class="container" id="quiz-section">
+        <h1>中醫針灸注意事項</h1>
+        <div class="subtitle">看完衛教影片後，來測試一下您的了解程度吧！</div>
+
+        <form id="quizForm">
+            <div class="question-block">
+                <div class="question-title">1. 針灸中，有頭暈、胸悶、眼花、冒汗、呼吸困難等現象，是暈針的前兆，應立即告知醫護人員。</div>
+                <div class="options">
+                    <input type="radio" id="q1_true" name="q1" value="true" required> <label for="q1_true">對 (O)</label>
+                    <input type="radio" id="q1_false" name="q1" value="false"> <label for="q1_false">錯 (X)</label>
+                </div>
+            </div>
+            <div class="question-block">
+                <div class="question-title">2. 針灸治療後，扎針處在2小時內，請暫時不要碰水。</div>
+                <div class="options">
+                    <input type="radio" id="q2_true" name="q2" value="true" required> <label for="q2_true">對 (O)</label>
+                    <input type="radio" id="q2_false" name="q2" value="false"> <label for="q2_false">錯 (X)</label>
+                </div>
+            </div>
+            <div class="question-block">
+                <div class="question-title">3. 每次針灸時間，大約15-20分鐘。</div>
+                <div class="options">
+                    <input type="radio" id="q3_true" name="q3" value="true" required> <label for="q3_true">對 (O)</label>
+                    <input type="radio" id="q3_false" name="q3" value="false"> <label for="q3_false">錯 (X)</label>
+                </div>
+            </div>
+            <div class="question-block">
+                <div class="question-title">4. 針灸後，可以喝溫開水，以利新陳代謝。</div>
+                <div class="options">
+                    <input type="radio" id="q4_true" name="q4" value="true" required> <label for="q4_true">對 (O)</label>
+                    <input type="radio" id="q4_false" name="q4" value="false"> <label for="q4_false">錯 (X)</label>
+                </div>
+            </div>
+            <div class="question-block" style="border-left-color: var(--primary-color); background-color: #FAFAFA;">
+                <div class="question-title">📌 您對本次衛教影片的滿意度是？</div>
+                <div class="survey-options">
+                    <input type="radio" id="s_4" name="survey" value="很滿意" required> <label for="s_4">😍 很滿意</label>
+                    <input type="radio" id="s_3" name="survey" value="滿意"> <label for="s_3">😊 滿意</label>
+                    <input type="radio" id="s_2" name="survey" value="普通"> <label for="s_2">😐 普通</label>
+                    <input type="radio" id="s_1" name="survey" value="不滿意"> <label for="s_1">😔 不滿意</label>
+                </div>
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">送出測驗結果</button>
+        </form>
+    </div>
+
+    <div class="container hidden" id="result-section">
+        <h1>測驗結果報告</h1>
+        <div class="meta-info">
+            <span id="display-id">測驗編號：#001</span>
+            <span id="display-date">測驗時間：</span>
+        </div>
+        <div class="score-circle"><span id="display-score">100</span>分</div>
+        <div class="encouragement" id="display-encouragement"></div>
+        <div class="stats">
+            <div class="correct">✅ 答對：<span id="count-correct">4</span> 題</div>
+            <div class="incorrect">❌ 答錯：<span id="count-incorrect">0</span> 題</div>
+        </div>
+        <div id="feedback-container" class="feedback-list hidden">
+            <h3 style="margin-top:0; color: var(--danger);">💡 溫馨提醒與正確解答：</h3>
+            <div id="feedback-content"></div>
+        </div>
+        <button class="btn-submit btn-restart" onclick="location.reload()">重新測驗</button>
+    </div>
+
+    <script>
+        // ✅ 這裡已經替換為您的專屬 Apps Script 網址
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzmC0wNNlG41CJ_zwsdIoEjlNwZ1LmmkU8qmkxLjkGc4xU4BtYmWzGNJD2iE2zw1mGn/exec';
+
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerText = '資料傳送中，請稍候...';
+            submitBtn.disabled = true;
+
+            let currentId = localStorage.getItem('acupuncture_quiz_id');
+            currentId = currentId ? parseInt(currentId) + 1 : 1;
+            
+            const now = new Date();
+            const timeString = now.toLocaleString('zh-TW', { hour12: false });
+
+            const answers = {
+                q1: document.querySelector('input[name="q1"]:checked').value,
+                q2: document.querySelector('input[name="q2"]:checked').value,
+                q3: document.querySelector('input[name="q3"]:checked').value,
+                q4: document.querySelector('input[name="q4"]:checked').value
+            };
+            const surveyValue = document.querySelector('input[name="survey"]:checked').value;
+
+            const questionsText = [
+                "針灸中，有頭暈、胸悶、眼花、冒汗、呼吸困難等現象，是暈針的前兆，應立即告知醫護人員。",
+                "針灸治療後，扎針處在2小時內，請暫時不要碰水。",
+                "每次針灸時間，大約15-20分鐘。",
+                "針灸後，可以喝溫開水，以利新陳代謝。"
+            ];
+
+            let score = 0;
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let feedbackHTML = "";
+
+            Object.keys(answers).forEach((q, index) => {
+                if (answers[q] === 'true') {
+                    score += 25;
+                    correctCount++;
+                } else {
+                    incorrectCount++;
+                    feedbackHTML += `
+                        <div class="feedback-item">
+                            <strong>第 ${index + 1} 題答錯了：</strong><br>
+                            正確觀念應為 👉 <span>「${questionsText[index]}」 這個說法是<strong>正確的 (對)</strong>喔！</span>
+                        </div>`;
+                }
+            });
+
+            const payload = {
+                id: currentId,
+                datetime: timeString,
+                q1: answers.q1 === 'true' ? '對' : '錯',
+                q2: answers.q2 === 'true' ? '對' : '錯',
+                q3: answers.q3 === 'true' ? '對' : '錯',
+                q4: answers.q4 === 'true' ? '對' : '錯',
+                score: score,
+                survey: surveyValue
+            };
+
+            // 使用 no-cors 模式避免 Apps Script 跨域限制
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                // 因使用 no-cors 模式，我們直接視為發送成功進入結算畫面
+                localStorage.setItem('acupuncture_quiz_id', currentId);
+                showResult(currentId, timeString, score, correctCount, incorrectCount, feedbackHTML);
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                alert("資料上傳試算表時發生異常，但仍會顯示您的測驗結果。");
+                showResult(currentId, timeString, score, correctCount, incorrectCount, feedbackHTML);
+            });
+        });
+
+        function showResult(id, timeString, score, correctCount, incorrectCount, feedbackHTML) {
+            let encouragementText = "";
+            if (score === 100) encouragementText = "🎉 太棒了！您完全掌握了針灸的注意事項，保護自己一級棒！";
+            else if (score === 75) encouragementText = "👍 表現很好喔！只有一點點小疏漏，記住正確答案下次會更完美！";
+            else if (score === 50) encouragementText = "💪 不錯喔！您已經具備基本概念，請留意答錯的地方，讓治療過程更安全！";
+            else encouragementText = "🌱 別氣餒！這正是學習的好機會，請詳讀下方的正確解答，下次一定會更好！";
+
+            document.getElementById('display-id').innerText = `測驗編號：#${id.toString().padStart(3, '0')}`;
+            document.getElementById('display-date').innerText = `測驗時間：${timeString}`;
+            document.getElementById('display-score').innerText = score;
+            document.getElementById('display-encouragement').innerText = encouragementText;
+            document.getElementById('count-correct').innerText = correctCount;
+            document.getElementById('count-incorrect').innerText = incorrectCount;
+
+            const feedbackContainer = document.getElementById('feedback-container');
+            const feedbackContent = document.getElementById('feedback-content');
+            
+            if (incorrectCount > 0) {
+                feedbackContent.innerHTML = feedbackHTML;
+                feedbackContainer.classList.remove('hidden');
+            } else {
+                feedbackContainer.classList.add('hidden');
+            }
+
+            document.getElementById('quiz-section').classList.add('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
